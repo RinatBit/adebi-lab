@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf1df">
+  <meta name="description" content="5-сыныпқа арналған қазақ әдебиеті. Баспаны таңдап, шығарманы қадам-қадаммен оқы.">
+  <link rel="icon" href="./media/favicon.png">
+  <link rel="stylesheet" href="./tokens.css?v=7">
+  <link rel="stylesheet" href="./styles.css?v=8">
+  <link rel="stylesheet" href="./lesson.css?v=7">
+  <link rel="stylesheet" href="./audio.css?v=5">
+  <link rel="stylesheet" href="./support.css?v=7">
+  <script src="./library.js?v=6" defer></script>
+  <script src="./assistant.js?v=5" defer></script>
+  <script src="./runtime-config.js?v=4" defer></script>
+  <script src="./audio-media.js?v=3" defer></script>
+  <script src="./audio.js?v=5" defer></script>
+  <script src="./support.js?v=7" defer></script>
+  <script src="./lesson.js?v=7" defer></script>
+  <script src="./app.js?v=7" defer></script>
+  <title>Әдеби LAB</title>
+</head>
+<body data-view="home">
+  <a class="skip-link" href="#main">Мазмұнға өту</a>
+  <header class="topbar" id="topbar" hidden>
+    <div class="topbar-inner">
+      <a class="back-link" id="back-link" href="#/"><span id="back-icon" aria-hidden="true"></span>Артқа</a>
+      <a class="wordmark" href="#/" aria-label="Әдеби LAB басты беті"><span id="book-icon" aria-hidden="true"></span>Әдеби LAB</a>
+      <button class="topbar-bookmark" id="topbar-bookmark" type="button" aria-label="Шығарманы белгілеу" aria-pressed="false" hidden></button>
+    </div>
+  </header>
+  <main class="flow flow--home" id="main" tabindex="-1" data-route="home">
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div>
+        <h1 id="welcome-title">Әдеби LAB</h1>
+        <p>5-сыныпқа арналған қазақ әдебиеті</p>
+      </div>
+      <img class="welcome-art" src="./media/hero.webp"
+        srcset="./media/hero-small.webp 720w, ./media/hero.webp 1440w"
+        sizes="(max-width: 676px) calc(100vw - 2.25rem), 640px"
+        width="1440" height="960" fetchpriority="high" decoding="async"
+        alt="Ашық кітап бетіндегі қазақ даласы мен домбыра">
+      <a class="button button--primary welcome-start" href="#/baspa">Баспаны таңдау</a>
+    </section>
+    <noscript><p class="no-script">Сабақты ашу үшін браузерде JavaScript қосыңыз.</p></noscript>
+  </main>
+</body>
+</html>
