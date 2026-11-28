@@ -12,5 +12,14 @@
   },
   "ai": {
     "binding": "AI"
-  }
+  },
+  "ratelimits": [
+    { "name": "AI_RATE_LIMIT", "namespace_id": "755301", "simple": { "limit": 40, "period": 60 } }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "AI_BUDGET", "class_name": "AssistantBudget" }]
+  },
+  "migrations": [
+    { "tag": "assistant-budget-v1", "new_sqlite_classes": ["AssistantBudget"] }
+  ]
 }

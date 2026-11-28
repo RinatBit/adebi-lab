@@ -22,6 +22,18 @@ To try a local copy, open [`dist/index.html`](dist/index.html) in a browser. The
 
 ## Deployment and credentials
 
-Cloudflare serves the live site and gives the Worker access to Workers AI through its server-side `AI` binding. The repository includes the public model name and binding configuration. The public chat route accepts a work ID and a question. It is subject to Workers AI usage limits.
+Cloudflare serves the live site and gives the Worker access to Workers AI through its server-side `AI` binding. The repository includes the public model name and binding configuration.
 
 Production deployment is managed separately in Cloudflare. This repository has no deployment workflow. Editing a copy of these files has no effect on the live site.
+
+## AI request limits
+
+The public `POST /api/ai` endpoint accepts a work ID and a question of up to 160 characters. The JSON body is limited to 1,024 bytes.
+
+- **Per IP.** Cloudflare's Rate Limiting binding is configured for 40 requests per 60 seconds per IP address. Students on the same school network may share that allowance. Cloudflare applies this limit approximately at each of its locations. When the limit is reached, the endpoint returns `429` with `Retry-After: 60`.
+- **Daily budget.** A SQLite-backed Durable Object tracks a single budget across all IP addresses. Before each Gemma call, the Worker reserves a conservative estimate based on the input and the maximum output. The daily cap is 7,000 estimated neurons, which leaves headroom within the 10,000-neuron Workers AI Free allowance. The budget resets at midnight UTC. When a request would exceed the remaining budget, the endpoint returns `429` with a `Retry-After` value for the time until reset.
+- **Lesson fallback.** If either limit is reached or the AI service is unavailable, the chat answers using the selected work's built-in lesson material.
+
+[Cloudflare Rate Limiting documentation](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) · [Workers AI pricing and free allowance](https://developers.cloudflare.com/workers-ai/platform/pricing/)
+
+Run the Worker tests locally with `node --test worker/assistant.test.mjs`.
